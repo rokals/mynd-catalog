@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "extensions": [
+    {
+      "id": "sdxl-base",
+      "name": "Stable Diffusion XL 1.0",
+      "category": "model",
+      "version": "1.0.0",
+      "license": "openrail++",
+      "description": {
+        "en": "Versatile image model with a huge LoRA ecosystem. Runs on 8 GB of VRAM.",
+        "fr": "Modèle d'image polyvalent avec un énorme catalogue de LoRA. Tourne sur 8 Go de VRAM."
+      },
+      "size_mb": 7100,
+      "worker": "sdxl",
+      "sources": [
+        {
+          "hf_repo": "stabilityai/stable-diffusion-xl-base-1.0",
+          "allow_patterns": [
+            "model_index.json",
+            "scheduler/scheduler_config.json",
+            "text_encoder/config.json",
+            "text_encoder/model.fp16.safetensors",
+            "text_encoder_2/config.json",
+            "text_encoder_2/model.fp16.safetensors",
+            "tokenizer/*",
+            "tokenizer_2/*",
+            "unet/config.json",
+            "unet/diffusion_pytorch_model.fp16.safetensors"
+          ]
+        },
+        {
+          "hf_repo": "madebyollin/sdxl-vae-fp16-fix",
+          "allow_patterns": ["config.json", "diffusion_pytorch_model.safetensors"],
+          "target": "vae"
+        }
+      ]
+    },
+    {
+      "id": "birefnet",
+      "name": "Background removal (BiRefNet)",
+      "category": "tool",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": {
+        "en": "Cuts the object out and outputs a PNG with a transparent background, ready for 3D tools.",
+        "fr": "Détoure l'objet et sort un PNG à fond transparent, prêt pour les outils 3D."
+      },
+      "size_mb": 900,
+      "worker": "birefnet",
+      "sources": [
+        {
+          "hf_repo": "ZhengPeng7/BiRefNet",
+          "allow_patterns": ["*.py", "config.json", "model.safetensors", "requirements.txt"]
+        }
+      ]
+    }
+  ]
+}
