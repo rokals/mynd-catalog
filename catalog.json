@@ -5,7 +5,7 @@
       "id": "sdxl-base",
       "name": "Stable Diffusion XL 1.0",
       "category": "model",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "openrail++",
       "description": {
         "en": "Versatile image model with a huge LoRA ecosystem. Runs on 8 GB of VRAM.",
@@ -31,8 +31,11 @@
         },
         {
           "hf_repo": "madebyollin/sdxl-vae-fp16-fix",
-          "allow_patterns": ["config.json", "diffusion_pytorch_model.safetensors"],
-          "target": "vae"
+          "allow_patterns": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "target": "vae-fp16-fix"
         }
       ]
     },
@@ -51,9 +54,137 @@
       "sources": [
         {
           "hf_repo": "ZhengPeng7/BiRefNet",
-          "allow_patterns": ["*.py", "config.json", "model.safetensors", "requirements.txt"]
+          "allow_patterns": [
+            "*.py",
+            "config.json",
+            "model.safetensors",
+            "requirements.txt"
+          ]
         }
       ]
+    },
+    {
+      "id": "sdxl-3d-render-style",
+      "name": "3D render style",
+      "category": "lora",
+      "version": "1.0.0",
+      "license": "Apache-2.0",
+      "description": {
+        "en": "Clean 3D render look, good base for props to rebuild in 3D.",
+        "fr": "Rendu 3D propre, bonne base pour des props à reproduire en 3D."
+      },
+      "base_model": "sdxl-base",
+      "lora_kind": "style",
+      "trigger": "3d style",
+      "default_weight": 0.8,
+      "sources": [
+        {
+          "hf_repo": "goofyai/3d_render_style_xl",
+          "allow_patterns": [
+            "3d_render_style_xl.safetensors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdxl-slider-low-poly",
+      "name": "Low poly (slider)",
+      "category": "lora",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": {
+        "en": "Slider: positive values push toward low poly geometry, negative values away from it.",
+        "fr": "Curseur : valeurs positives = plus low poly, valeurs négatives = moins."
+      },
+      "base_model": "sdxl-base",
+      "lora_kind": "style",
+      "trigger": "low poly count",
+      "default_weight": 2.0,
+      "sources": [
+        {
+          "hf_repo": "ntc-ai/SDXL-LoRA-slider.low-poly-count",
+          "allow_patterns": [
+            "low poly count.safetensors"
+          ]
+        }
+      ],
+      "min_weight": -3.0,
+      "max_weight": 3.0
+    },
+    {
+      "id": "sdxl-slider-voxels",
+      "name": "Voxels (slider)",
+      "category": "lora",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": {
+        "en": "Slider: positive values push toward a voxel look.",
+        "fr": "Curseur : valeurs positives = rendu voxel."
+      },
+      "base_model": "sdxl-base",
+      "lora_kind": "style",
+      "trigger": "voxels",
+      "default_weight": 2.0,
+      "sources": [
+        {
+          "hf_repo": "ntc-ai/SDXL-LoRA-slider.voxels",
+          "allow_patterns": [
+            "voxels.safetensors"
+          ]
+        }
+      ],
+      "min_weight": -3.0,
+      "max_weight": 3.0
+    },
+    {
+      "id": "sdxl-pixel-art",
+      "name": "Pixel Art XL",
+      "category": "lora",
+      "version": "1.0.0",
+      "license": "creativeml-openrail-m",
+      "description": {
+        "en": "Pixel art style. For pixel-perfect output, downscale 8x with nearest neighbour.",
+        "fr": "Style pixel art. Pour un rendu au pixel près, réduire 8x en plus proche voisin."
+      },
+      "base_model": "sdxl-base",
+      "lora_kind": "style",
+      "trigger": "pixel art",
+      "default_weight": 1.2,
+      "sources": [
+        {
+          "hf_repo": "nerijs/pixel-art-xl",
+          "allow_patterns": [
+            "pixel-art-xl.safetensors"
+          ]
+        }
+      ],
+      "min_weight": 0.0,
+      "max_weight": 2.0
+    },
+    {
+      "id": "sdxl-slider-isometric-view",
+      "name": "Isometric view (slider)",
+      "category": "lora",
+      "version": "1.0.0",
+      "license": "MIT",
+      "description": {
+        "en": "Slider: positive values push toward an isometric view.",
+        "fr": "Curseur : valeurs positives = vue isométrique."
+      },
+      "base_model": "sdxl-base",
+      "lora_kind": "view",
+      "trigger": "isometric view",
+      "default_weight": 2.0,
+      "sources": [
+        {
+          "hf_repo": "ntc-ai/SDXL-LoRA-slider.isometric-view",
+          "allow_patterns": [
+            "isometric view.safetensors"
+          ]
+        }
+      ],
+      "min_weight": -3.0,
+      "max_weight": 3.0
     }
   ]
 }

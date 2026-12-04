@@ -7,7 +7,10 @@ hébergés sur Hugging Face et sont téléchargés par Mynd à la demande.
 ## Règle de licence
 
 N'entrent ici que des ressources qui autorisent l'usage commercial sans restriction particulière :
-`MIT`, `Apache-2.0`, `CC0-1.0`, `CC-BY-4.0`, `openrail++` (CreativeML Open RAIL++-M).
+`MIT`, `Apache-2.0`, `CC0-1.0`, `CC-BY-4.0`, `openrail++` et `creativeml-openrail-m` (licences OpenRAIL : usage
+commercial autorisé, avec les restrictions d'usage de la licence).
+
+Les réuploads de modèles d'autres auteurs (ex. copies de Civitai) sont exclus : leur licence affichée n'est pas fiable.
 
 ## Format (`catalog.json`, schéma 1)
 
@@ -25,4 +28,5 @@ N'entrent ici que des ressources qui autorisent l'usage commercial sans restrict
 | `base_model` | LoRA | `id` du modèle compatible |
 | `lora_kind` | LoRA | `style`, `view`, `subject` ou `other` |
 | `trigger` | LoRA | Mot-déclencheur à ajouter au prompt |
-| `default_weight` | LoRA | Force conseillée (0 à 1) |
+| `default_weight` | LoRA | Force conseillée |
+| `min_weight` / `max_weight` | LoRA | Bornes du curseur (défaut 0 à 2 ; les « sliders » vont de -3 à 3) |
